@@ -1,0 +1,126 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    padding: 40px 20px;
+    
+    /* Forzar al body a centrar todo su contenido en pantalla */
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    justify-content: flex-start;
+    min-height: 100vh;
+}
+
+/* Contenedor Maestro Ajustado */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Alinea header y grid al centro exacto */
+}
+
+/* Header Completamente Centrado */
+header {
+    width: 100%;
+    margin-bottom: 40px; /* Ajustado de 80px a 40px para mejor proporción */
+    text-align: center;   /* Centra los textos internamente */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centra el botón respecto al título */
+}
+
+header h1 {
+    color: #1e293b;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 20px; /* 🔥 CORREGIDO: Cambiado de 500px a 20px */
+}
+
+/* Estilos del Botón de Actualización */
+#btn-actualizar {
+    background-color: #3b82f6;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    box-shadow: 0 4px 6px rgba(59, 130, 246, 0.15);
+    margin-bottom: 20px;
+    margin-top: 10px;
+}
+
+#btn-actualizar:hover {
+    background-color: #2563eb;
+}
+
+#btn-actualizar:active {
+    transform: scale(0.98);
+}
+
+/* Grid Responsivo para las Tarjetas */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 25px;
+    width: 100%; /* Ocupa el ancho máximo del contenedor centrado */
+}
+
+/* Ajuste para pantallas pequeñas (Celulares) */
+@media (max-width: 500px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Diseño de Tarjetas/Cards */
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    padding: 25px;
+    position: relative; /* 🎯 CRUCIAL: Contiene las coordenadas absolutas del tooltip */
+}
+
+.card h2 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #334155;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 10px;
+}
+
+/* Contenedores donde se dibujarán las gráficas */
+.chart-container {
+    width: 100%;
+    height: 380px; /* Excelente, altura fija obligatoria para Google Charts */
+}
+
+/* Cuadro flotante interactivo (D3 Tooltip) */
+#tooltip {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none; /* Evita que el tooltip parpadee al chocar con el cursor */
+    background-color: rgba(15, 23, 42, 0.95); /* Fondo oscuro elegante */
+    color: #ffffff;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-family: sans-serif;
+    line-height: 1.4;
+    z-index: 100;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border: 1px solid #334155;
+    transition: opacity 0.15s ease;
+}
